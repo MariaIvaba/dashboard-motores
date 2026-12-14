@@ -1,0 +1,734 @@
+[
+    {
+        "id": "f3f22b7bb54bed0e",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "da5ec8081a76dcf3",
+        "type": "mongodb4-client",
+        "name": "MongoDB Atlas",
+        "protocol": "mongodb",
+        "hostname": "127.0.0.1",
+        "port": "27017",
+        "dbName": "gestao_motores",
+        "appName": "",
+        "authSource": "",
+        "authMechanism": "DEFAULT",
+        "tls": false,
+        "tlsCAFile": "",
+        "tlsCertificateKeyFile": "",
+        "tlsInsecure": false,
+        "connectTimeoutMS": "30000",
+        "socketTimeoutMS": "0",
+        "minPoolSize": "0",
+        "maxPoolSize": "100",
+        "maxIdleTimeMS": "0",
+        "uri": "${MONGO_URI}",
+        "advanced": "{}",
+        "uriTabActive": "tab-uri-advanced"
+    },
+    {
+        "id": "425b4a1dc13428f8",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "9a1d64d7f44dded2",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "bf2774f483072b49",
+        "type": "ui-page",
+        "name": "Monitorização dos motores",
+        "ui": "425b4a1dc13428f8",
+        "path": "/motores",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "9a1d64d7f44dded2",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "de561e37a1a00f81",
+        "type": "ui-group",
+        "name": "Estado dos motores",
+        "page": "bf2774f483072b49",
+        "width": 6,
+        "height": 1,
+        "order": 6,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "tab": ""
+    },
+    {
+        "id": "a28388c46afb3701",
+        "type": "ui-group",
+        "name": "Tipos de falha",
+        "page": "bf2774f483072b49",
+        "width": 6,
+        "height": 1,
+        "order": 5,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "tab": ""
+    },
+    {
+        "id": "2220993c2c483339",
+        "type": "ui-group",
+        "name": "Tipos de motor",
+        "page": "bf2774f483072b49",
+        "width": 6,
+        "height": 1,
+        "order": 4,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "tab": ""
+    },
+    {
+        "id": "1b28ac2643f36d7c",
+        "type": "ui-group",
+        "name": "Variáveis por tipo de falha",
+        "page": "bf2774f483072b49",
+        "width": 6,
+        "height": 1,
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "tab": ""
+    },
+    {
+        "id": "ebb7eaa0457de79a",
+        "type": "ui-group",
+        "name": "Motores que exigem intervenção",
+        "page": "bf2774f483072b49",
+        "width": 6,
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "tab": ""
+    },
+    {
+        "id": "9e6f39a59220df51",
+        "type": "ui-group",
+        "name": "Gerir motores",
+        "page": "bf2774f483072b49",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "tab": ""
+    },
+    {
+        "id": "5ddac5aa51272ce7",
+        "type": "inject",
+        "z": "f3f22b7bb54bed0e",
+        "name": "Pedir dados",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "10",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "[{}]",
+        "payloadType": "json",
+        "x": 110,
+        "y": 40,
+        "wires": [
+            [
+                "b53df7727e72d07f"
+            ]
+        ]
+    },
+    {
+        "id": "b53df7727e72d07f",
+        "type": "mongodb4",
+        "z": "f3f22b7bb54bed0e",
+        "clientNode": "da5ec8081a76dcf3",
+        "mode": "collection",
+        "collection": "motores",
+        "operation": "find",
+        "output": "toArray",
+        "maxTimeMS": "0",
+        "handleDocId": false,
+        "name": "Ler motores",
+        "x": 210,
+        "y": 140,
+        "wires": [
+            [
+                "acde6a39984d382d"
+            ]
+        ]
+    },
+    {
+        "id": "acde6a39984d382d",
+        "type": "function",
+        "z": "f3f22b7bb54bed0e",
+        "name": "function 1",
+        "func": "const motores = msg.payload;\nconst conta = (campo, valor) => motores.filter(motor => motor[campo] === valor).length;\nconst avariados = motores.length - conta(\"falha\", \"No Failure\");\nconst media = (falha, variavel) => Math.round(motores.filter(motor => motor.falha === falha)\n    .reduce((soma, motor) => soma + motor[variavel], 0) / conta(\"falha\", falha));\n\nconst estados = [\"Normal\", \"Atenção\", \"Alerta\", \"Falha\"].map(estado =>\n    ({ nome: estado + \" \" + Math.round(conta(\"estado\", estado) / motores.length * 100) + \"%\", motores: conta(\"estado\", estado) }));\n\nconst tiposFalha = [\"Overstrain Failure\", \"Power Failure\", \"Tool Wear Failure\"].map(falha =>\n    ({ nome: falha + \" \" + Math.round(conta(\"falha\", falha) / avariados * 100) + \"%\", motores: conta(\"falha\", falha) }));\n\nconst taxaPorTipo = [\"L\", \"M\", \"H\"].map(tipo =>\n    ({ tipo: tipo, taxa: Math.round(motores.filter(motor => motor.tipo === tipo && motor.falha !== \"No Failure\").length / conta(\"tipo\", tipo) * 100) }));\n\nconst medias = [\"No Failure\", \"Overstrain Failure\", \"Power Failure\", \"Tool Wear Failure\"].map(falha =>\n({\n    falha: falha, temp_ar: media(falha, \"temp_ar\"), temp_proc: media(falha, \"temp_proc\"), rpm: media(falha, \"rpm\"),\n    binario: media(falha, \"binario\"), vibracao: media(falha, \"vibracao\"), horas: media(falha, \"horas\")\n}));\n\nconst criticos = motores.filter(motor => motor.estado === \"Falha\" || motor.estado === \"Alerta\").map(motor =>\n    ({ motor: motor.motor_id, tipo: motor.tipo, estado: motor.estado, falha: motor.falha }));\n\nreturn [{ payload: estados }, { payload: tiposFalha }, { payload: taxaPorTipo }, { payload: medias }, { payload: criticos }];",
+        "outputs": 5,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 320,
+        "y": 240,
+        "wires": [
+            [
+                "623145064ab3bc47"
+            ],
+            [
+                "18bb05c95837996d"
+            ],
+            [
+                "e79c2afc5959f147"
+            ],
+            [
+                "468235ba2c614d47"
+            ],
+            [
+                "ac91cad99460ec6a"
+            ]
+        ]
+    },
+    {
+        "id": "623145064ab3bc47",
+        "type": "ui-chart",
+        "z": "f3f22b7bb54bed0e",
+        "group": "de561e37a1a00f81",
+        "name": "Grafico de estados",
+        "label": "Estado dos motores (%)",
+        "order": 1,
+        "chartType": "doughnut",
+        "category": "Estado",
+        "categoryType": "str",
+        "xAxisLabel": "",
+        "xAxisProperty": "nome",
+        "xAxisPropertyType": "property",
+        "xAxisType": "radial",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "motores",
+        "yAxisPropertyType": "property",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 570,
+        "y": 120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "18bb05c95837996d",
+        "type": "ui-chart",
+        "z": "f3f22b7bb54bed0e",
+        "group": "a28388c46afb3701",
+        "name": "Grafico tipos de falha",
+        "label": "Tipos de falha (%)",
+        "order": 1,
+        "chartType": "pie",
+        "category": "Falhas",
+        "categoryType": "str",
+        "xAxisLabel": "",
+        "xAxisProperty": "nome",
+        "xAxisPropertyType": "property",
+        "xAxisType": "radial",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "motores",
+        "yAxisPropertyType": "property",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 560,
+        "y": 200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e79c2afc5959f147",
+        "type": "ui-chart",
+        "z": "f3f22b7bb54bed0e",
+        "group": "2220993c2c483339",
+        "name": "Grafico tipos de motor",
+        "label": "Motores avariados por tipo (%)",
+        "order": 1,
+        "chartType": "bar",
+        "category": "Avariados (%)",
+        "categoryType": "str",
+        "xAxisLabel": "",
+        "xAxisProperty": "tipo",
+        "xAxisPropertyType": "property",
+        "xAxisType": "category",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "% avariados",
+        "yAxisProperty": "taxa",
+        "yAxisPropertyType": "property",
+        "ymin": "0",
+        "ymax": "",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 560,
+        "y": 260,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "468235ba2c614d47",
+        "type": "ui-table",
+        "z": "f3f22b7bb54bed0e",
+        "group": "1b28ac2643f36d7c",
+        "name": "Tabela medias",
+        "label": "Médias das variáveis",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "maxrows": 0,
+        "passthru": false,
+        "autocols": true,
+        "showSearch": false,
+        "deselect": true,
+        "selectionType": "none",
+        "columns": [],
+        "mobileBreakpoint": "sm",
+        "mobileBreakpointType": "defaults",
+        "action": "replace",
+        "className": "",
+        "x": 580,
+        "y": 320,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ac91cad99460ec6a",
+        "type": "ui-table",
+        "z": "f3f22b7bb54bed0e",
+        "group": "ebb7eaa0457de79a",
+        "name": "Tabela criticos",
+        "label": "Motores em Falha e Alerta",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "maxrows": "8",
+        "passthru": false,
+        "autocols": true,
+        "showSearch": true,
+        "deselect": true,
+        "selectionType": "none",
+        "columns": [],
+        "mobileBreakpoint": "sm",
+        "mobileBreakpointType": "defaults",
+        "action": "replace",
+        "className": "",
+        "x": 600,
+        "y": 400,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "7ee9a8a1e9cb6b68",
+        "type": "ui-form",
+        "z": "f3f22b7bb54bed0e",
+        "name": "Formulário dos motores",
+        "group": "9e6f39a59220df51",
+        "label": "Acrescentar, alterar ou apagar um motor",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "options": [
+            {
+                "label": "Ação",
+                "key": "acao",
+                "type": "dropdown",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Motor",
+                "key": "motor_id",
+                "type": "text",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Tipo",
+                "key": "tipo",
+                "type": "dropdown",
+                "required": false,
+                "rows": null
+            },
+            {
+                "label": "Falha",
+                "key": "falha",
+                "type": "dropdown",
+                "required": false,
+                "rows": null
+            },
+            {
+                "label": "Temperatura do ar (K)",
+                "key": "temp_ar",
+                "type": "number",
+                "required": false,
+                "rows": null
+            },
+            {
+                "label": "Temperatura do processo (K)",
+                "key": "temp_proc",
+                "type": "number",
+                "required": false,
+                "rows": null
+            },
+            {
+                "label": "Rotação (rpm)",
+                "key": "rpm",
+                "type": "number",
+                "required": false,
+                "rows": null
+            },
+            {
+                "label": "Binário(Nm)",
+                "key": "binario",
+                "type": "number",
+                "required": false,
+                "rows": null
+            },
+            {
+                "label": "Vibração",
+                "key": "vibracao",
+                "type": "number",
+                "required": false,
+                "rows": null
+            },
+            {
+                "label": "Horas",
+                "key": "horas",
+                "type": "number",
+                "required": false,
+                "rows": null
+            },
+            {
+                "label": "Código",
+                "key": "codigo",
+                "type": "password",
+                "required": true,
+                "rows": null
+            }
+        ],
+        "formValue": {
+            "acao": "",
+            "motor_id": "",
+            "tipo": "",
+            "falha": "",
+            "temp_ar": "",
+            "temp_proc": "",
+            "rpm": "",
+            "binario": "",
+            "vibracao": "",
+            "horas": "",
+            "codigo": ""
+        },
+        "payload": "",
+        "submit": "submit",
+        "cancel": "clear",
+        "resetOnSubmit": true,
+        "topic": "topic",
+        "topicType": "msg",
+        "splitLayout": "",
+        "className": "",
+        "passthru": false,
+        "dropdownOptions": [
+            {
+                "dropdown": "acao",
+                "value": "Guardar",
+                "label": "Guardar"
+            },
+            {
+                "dropdown": "acao",
+                "value": "Apagar",
+                "label": "Apagar"
+            },
+            {
+                "dropdown": "tipo",
+                "value": "L",
+                "label": "L"
+            },
+            {
+                "dropdown": "tipo",
+                "value": "M",
+                "label": "M"
+            },
+            {
+                "dropdown": "tipo",
+                "value": "H",
+                "label": "H"
+            },
+            {
+                "dropdown": "falha",
+                "value": "No Failure",
+                "label": "No Failure"
+            },
+            {
+                "dropdown": "falha",
+                "value": "Overstrain Failure",
+                "label": "Overstrain Failure"
+            },
+            {
+                "dropdown": "falha",
+                "value": "Power Failure",
+                "label": "Power Failure"
+            },
+            {
+                "dropdown": "falha",
+                "value": "Tool Wear Failure",
+                "label": "Tool Wear Failure"
+            }
+        ],
+        "x": 130,
+        "y": 320,
+        "wires": [
+            [
+                "316c98e28a76dcef"
+            ]
+        ]
+    },
+    {
+        "id": "316c98e28a76dcef",
+        "type": "function",
+        "z": "f3f22b7bb54bed0e",
+        "name": "Tratar pedidos",
+        "func": "const f = msg.payload;\n\nif (f.codigo !== env.get(\"CODIGO\")) return null;\ndelete f.codigo;\n\nif (f.acao === \"Apagar\") {\n    msg.operation = \"deleteOne\";\n    msg.payload = [{ motor_id: f.motor_id }];\n    return msg;\n}\n\n[\"temp_ar\", \"temp_proc\", \"rpm\", \"binario\", \"vibracao\", \"horas\"].forEach(v => f[v] = Number(f[v]));\n\nf.estado = \"Normal\";\nif (f.vibracao > 52) f.estado = \"Atenção\";\nif (f.vibracao > 54.05) f.estado = \"Alerta\";\nif (f.falha !== \"No Failure\") f.estado = \"Falha\";\ndelete f.acao;\n\nmsg.operation = \"updateOne\";\nmsg.payload = [{ motor_id: f.motor_id }, { $set: f }, { upsert: true }];\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 320,
+        "y": 420,
+        "wires": [
+            [
+                "1af7549d09610149"
+            ]
+        ]
+    },
+    {
+        "id": "1af7549d09610149",
+        "type": "mongodb4",
+        "z": "f3f22b7bb54bed0e",
+        "clientNode": "da5ec8081a76dcf3",
+        "mode": "collection",
+        "collection": "motores",
+        "operation": "",
+        "output": "toArray",
+        "maxTimeMS": "0",
+        "handleDocId": false,
+        "name": "Atualizar base de dados",
+        "x": 570,
+        "y": 480,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "2be47b0a7c939e83",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-mongodb4": "3.4.0",
+            "@flowfuse/node-red-dashboard": "1.34.1"
+        }
+    }
+]
