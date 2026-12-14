@@ -1,0 +1,16 @@
+{
+  "name": "dashboard-motores",
+  "version": "1.0.0",
+  "description": "Dashboard de monitorizacao dos motores (Node-RED + MongoDB Atlas)",
+  "scripts": {
+    "start": "node-red --settings settings.js --userDir . flows.json"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "node-red": "5.0.10",
+    "@flowfuse/node-red-dashboard": "1.37.0",
+    "node-red-contrib-mongodb4": "3.4.0"
+  }
+}
