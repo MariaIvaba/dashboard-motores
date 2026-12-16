@@ -114,7 +114,7 @@
         "page": "bf2774f483072b49",
         "width": 6,
         "height": 1,
-        "order": 6,
+        "order": 7,
         "showTitle": true,
         "className": "",
         "visible": "true",
@@ -129,7 +129,7 @@
         "page": "bf2774f483072b49",
         "width": 6,
         "height": 1,
-        "order": 5,
+        "order": 6,
         "showTitle": true,
         "className": "",
         "visible": "true",
@@ -144,7 +144,7 @@
         "page": "bf2774f483072b49",
         "width": 6,
         "height": 1,
-        "order": 4,
+        "order": 5,
         "showTitle": true,
         "className": "",
         "visible": "true",
@@ -159,7 +159,7 @@
         "page": "bf2774f483072b49",
         "width": 6,
         "height": 1,
-        "order": 3,
+        "order": 4,
         "showTitle": true,
         "className": "",
         "visible": "true",
@@ -174,7 +174,7 @@
         "page": "bf2774f483072b49",
         "width": 6,
         "height": 1,
-        "order": 2,
+        "order": 3,
         "showTitle": true,
         "className": "",
         "visible": "true",
@@ -186,6 +186,21 @@
         "id": "9e6f39a59220df51",
         "type": "ui-group",
         "name": "Gerir motores",
+        "page": "bf2774f483072b49",
+        "width": 6,
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "tab": ""
+    },
+    {
+        "id": "35e4d116a7f2499a",
+        "type": "ui-group",
+        "name": "Motores apagados",
         "page": "bf2774f483072b49",
         "width": 6,
         "height": 1,
@@ -218,8 +233,8 @@
         "topic": "",
         "payload": "[{}]",
         "payloadType": "json",
-        "x": 110,
-        "y": 40,
+        "x": 70,
+        "y": 20,
         "wires": [
             [
                 "b53df7727e72d07f"
@@ -238,8 +253,8 @@
         "maxTimeMS": "0",
         "handleDocId": false,
         "name": "Ler motores",
-        "x": 210,
-        "y": 140,
+        "x": 170,
+        "y": 120,
         "wires": [
             [
                 "acde6a39984d382d"
@@ -251,14 +266,14 @@
         "type": "function",
         "z": "f3f22b7bb54bed0e",
         "name": "function 1",
-        "func": "const motores = msg.payload;\nconst conta = (campo, valor) => motores.filter(motor => motor[campo] === valor).length;\nconst avariados = motores.length - conta(\"falha\", \"No Failure\");\nconst media = (falha, variavel) => Math.round(motores.filter(motor => motor.falha === falha)\n    .reduce((soma, motor) => soma + motor[variavel], 0) / conta(\"falha\", falha));\n\nconst estados = [\"Normal\", \"Atenção\", \"Alerta\", \"Falha\"].map(estado =>\n    ({ nome: estado + \" \" + Math.round(conta(\"estado\", estado) / motores.length * 100) + \"%\", motores: conta(\"estado\", estado) }));\n\nconst tiposFalha = [\"Overstrain Failure\", \"Power Failure\", \"Tool Wear Failure\"].map(falha =>\n    ({ nome: falha + \" \" + Math.round(conta(\"falha\", falha) / avariados * 100) + \"%\", motores: conta(\"falha\", falha) }));\n\nconst taxaPorTipo = [\"L\", \"M\", \"H\"].map(tipo =>\n    ({ tipo: tipo, taxa: Math.round(motores.filter(motor => motor.tipo === tipo && motor.falha !== \"No Failure\").length / conta(\"tipo\", tipo) * 100) }));\n\nconst medias = [\"No Failure\", \"Overstrain Failure\", \"Power Failure\", \"Tool Wear Failure\"].map(falha =>\n({\n    falha: falha, temp_ar: media(falha, \"temp_ar\"), temp_proc: media(falha, \"temp_proc\"), rpm: media(falha, \"rpm\"),\n    binario: media(falha, \"binario\"), vibracao: media(falha, \"vibracao\"), horas: media(falha, \"horas\")\n}));\n\nconst criticos = motores.filter(motor => motor.estado === \"Falha\" || motor.estado === \"Alerta\").map(motor =>\n    ({ motor: motor.motor_id, tipo: motor.tipo, estado: motor.estado, falha: motor.falha }));\n\nreturn [{ payload: estados }, { payload: tiposFalha }, { payload: taxaPorTipo }, { payload: medias }, { payload: criticos }];",
-        "outputs": 5,
+        "func": "const todos = msg.payload;\nconst motores = todos.filter(motor => !motor.apagado);\nconst conta = (campo, valor) => motores.filter(motor => motor[campo] === valor).length;\nconst avariados = motores.length - conta(\"falha\", \"No Failure\");\nconst media = (falha, variavel) => Math.round(motores.filter(motor => motor.falha === falha)\n    .reduce((soma, motor) => soma + motor[variavel], 0) / conta(\"falha\", falha));\n\nconst estados = [\"Normal\", \"Atenção\", \"Alerta\", \"Falha\"].map(estado =>\n    ({ nome: estado + \" \" + Math.round(conta(\"estado\", estado) / motores.length * 100) + \"%\", motores: conta(\"estado\", estado) }));\n\nconst tiposFalha = [\"Overstrain Failure\", \"Power Failure\", \"Tool Wear Failure\"].map(falha =>\n    ({ nome: falha + \" \" + Math.round(conta(\"falha\", falha) / avariados * 100) + \"%\", motores: conta(\"falha\", falha) }));\n\nconst taxaPorTipo = [\"L\", \"M\", \"H\"].map(tipo =>\n    ({ tipo: tipo, taxa: Math.round(motores.filter(motor => motor.tipo === tipo && motor.falha !== \"No Failure\").length / conta(\"tipo\", tipo) * 100) }));\n\nconst medias = [\"No Failure\", \"Overstrain Failure\", \"Power Failure\", \"Tool Wear Failure\"].map(falha =>\n({\n    falha: falha, temp_ar: media(falha, \"temp_ar\"), temp_proc: media(falha, \"temp_proc\"), rpm: media(falha, \"rpm\"),\n    binario: media(falha, \"binario\"), vibracao: media(falha, \"vibracao\"), horas: media(falha, \"horas\")\n}));\n\nconst criticos = motores.filter(motor => motor.estado === \"Falha\" || motor.estado === \"Alerta\").map(motor =>\n    ({ motor: motor.motor_id, tipo: motor.tipo, estado: motor.estado, falha: motor.falha }));\n\nconst apagados = todos.filter(motor => motor.apagado).map(motor =>\n    ({ motor: motor.motor_id, tipo: motor.tipo, estado: motor.estado, falha: motor.falha }));\n\nreturn [{ payload: estados }, { payload: tiposFalha }, { payload: taxaPorTipo }, { payload: medias }, { payload: criticos }, { payload: apagados }];",
+        "outputs": 6,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 320,
+        "x": 300,
         "y": 240,
         "wires": [
             [
@@ -275,6 +290,9 @@
             ],
             [
                 "ac91cad99460ec6a"
+            ],
+            [
+                "0829c4d788ad4b5d"
             ]
         ]
     },
@@ -334,8 +352,8 @@
         "height": 8,
         "className": "",
         "interpolation": "linear",
-        "x": 570,
-        "y": 120,
+        "x": 510,
+        "y": 80,
         "wires": [
             []
         ]
@@ -396,8 +414,8 @@
         "height": 8,
         "className": "",
         "interpolation": "linear",
-        "x": 560,
-        "y": 200,
+        "x": 540,
+        "y": 140,
         "wires": [
             []
         ]
@@ -459,7 +477,7 @@
         "className": "",
         "interpolation": "linear",
         "x": 560,
-        "y": 260,
+        "y": 180,
         "wires": [
             []
         ]
@@ -485,8 +503,8 @@
         "mobileBreakpointType": "defaults",
         "action": "replace",
         "className": "",
-        "x": 580,
-        "y": 320,
+        "x": 560,
+        "y": 220,
         "wires": [
             []
         ]
@@ -512,8 +530,8 @@
         "mobileBreakpointType": "defaults",
         "action": "replace",
         "className": "",
-        "x": 600,
-        "y": 400,
+        "x": 560,
+        "y": 280,
         "wires": [
             []
         ]
@@ -596,13 +614,6 @@
                 "label": "Horas",
                 "key": "horas",
                 "type": "number",
-                "required": false,
-                "rows": null
-            },
-            {
-                "label": "Código",
-                "key": "codigo",
-                "type": "password",
                 "required": true,
                 "rows": null
             }
@@ -617,8 +628,7 @@
             "rpm": "",
             "binario": "",
             "vibracao": "",
-            "horas": "",
-            "codigo": ""
+            "horas": ""
         },
         "payload": "",
         "submit": "submit",
@@ -676,8 +686,8 @@
                 "label": "Tool Wear Failure"
             }
         ],
-        "x": 130,
-        "y": 320,
+        "x": 110,
+        "y": 300,
         "wires": [
             [
                 "316c98e28a76dcef"
@@ -689,15 +699,15 @@
         "type": "function",
         "z": "f3f22b7bb54bed0e",
         "name": "Tratar pedidos",
-        "func": "const f = msg.payload;\n\nif (f.codigo !== env.get(\"CODIGO\")) return null;\ndelete f.codigo;\n\nif (f.acao === \"Apagar\") {\n    msg.operation = \"deleteOne\";\n    msg.payload = [{ motor_id: f.motor_id }];\n    return msg;\n}\n\n[\"temp_ar\", \"temp_proc\", \"rpm\", \"binario\", \"vibracao\", \"horas\"].forEach(v => f[v] = Number(f[v]));\n\nf.estado = \"Normal\";\nif (f.vibracao > 52) f.estado = \"Atenção\";\nif (f.vibracao > 54.05) f.estado = \"Alerta\";\nif (f.falha !== \"No Failure\") f.estado = \"Falha\";\ndelete f.acao;\n\nmsg.operation = \"updateOne\";\nmsg.payload = [{ motor_id: f.motor_id }, { $set: f }, { upsert: true }];\nreturn msg;",
+        "func": "const f = msg.payload;\n\nif (f.acao === \"Apagar\") {\n    msg.operation = \"updateOne\";\n    msg.payload = [{ motor_id: f.motor_id }, { $set: { apagado: true } }];\n    return msg;\n}\n\n[\"temp_ar\", \"temp_proc\", \"rpm\", \"binario\", \"vibracao\", \"horas\"].forEach(v => f[v] = Number(f[v]));\n\nf.estado = \"Normal\";\nif (f.vibracao > 52) f.estado = \"Atenção\";\nif (f.vibracao > 54.05) f.estado = \"Alerta\";\nif (f.falha !== \"No Failure\") f.estado = \"Falha\";\nf.apagado = false;\ndelete f.acao;\n\nmsg.operation = \"updateOne\";\nmsg.payload = [{ motor_id: f.motor_id }, { $set: f }, { upsert: true }];\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 320,
-        "y": 420,
+        "x": 300,
+        "y": 400,
         "wires": [
             [
                 "1af7549d09610149"
@@ -716,14 +726,41 @@
         "maxTimeMS": "0",
         "handleDocId": false,
         "name": "Atualizar base de dados",
-        "x": 570,
-        "y": 480,
+        "x": 530,
+        "y": 460,
         "wires": [
             []
         ]
     },
     {
-        "id": "2be47b0a7c939e83",
+        "id": "0829c4d788ad4b5d",
+        "type": "ui-table",
+        "z": "f3f22b7bb54bed0e",
+        "group": "35e4d116a7f2499a",
+        "name": "Tabela apagados",
+        "label": "Motores apagados",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "maxrows": "8",
+        "passthru": false,
+        "autocols": true,
+        "showSearch": true,
+        "deselect": true,
+        "selectionType": "none",
+        "columns": [],
+        "mobileBreakpoint": "sm",
+        "mobileBreakpointType": "defaults",
+        "action": "replace",
+        "className": "",
+        "x": 550,
+        "y": 340,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d0a8710c07ff060a",
         "type": "global-config",
         "env": [],
         "modules": {
